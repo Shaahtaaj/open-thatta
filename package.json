@@ -1,0 +1,40 @@
+{
+  "name": "open-thatta",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "data": "uv run tools/fetch_data.py",
+    "map": "uv run tools/build_thatta_map.py",
+    "weather": "uv run tools/fetch_weather.py",
+    "shah-jahan": "\"C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe\" -b --factory-startup --python-exit-code 1 -P tools/build_shah_jahan_mosque.py && gltf-transform weld public/models/shah-jahan-mosque.glb public/models/shah-jahan-mosque.glb && gltf-transform quantize public/models/shah-jahan-mosque.glb public/models/shah-jahan-mosque.glb --quantize-position 16",
+    "makli-tombs": "\"C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe\" -b --factory-startup --python-exit-code 1 -P tools/build_makli_tombs.py && node -e \"const {execSync}=require('child_process'); for(const n of ['mirza-isa-khan','diwan-shurfa-khan','mirza-jani-tarkhan','jam-nizamuddin','jam-mubarak-khan']){ execSync('gltf-transform weld public/models/'+n+'.glb public/models/'+n+'.glb',{stdio:'inherit'}); execSync('gltf-transform quantize public/models/'+n+'.glb public/models/'+n+'.glb --quantize-position 16',{stdio:'inherit'}); }\"",
+    "lumhs": "\"C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe\" -b --factory-startup --python-exit-code 1 -P tools/build_lumhs.py && gltf-transform weld public/models/lumhs-campus.glb public/models/lumhs-campus.glb && gltf-transform quantize public/models/lumhs-campus.glb public/models/lumhs-campus.glb --quantize-position 16",
+    "cultural-hub": "\"C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe\" -b --factory-startup --python-exit-code 1 -P tools/build_cultural_hub.py && gltf-transform weld public/models/cultural-hub.glb public/models/cultural-hub.glb && gltf-transform quantize public/models/cultural-hub.glb public/models/cultural-hub.glb --quantize-position 16",
+    "sports-complex": "\"C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe\" -b --factory-startup --python-exit-code 1 -P tools/build_sports_complex.py && gltf-transform weld public/models/sports-complex.glb public/models/sports-complex.glb && gltf-transform quantize public/models/sports-complex.glb public/models/sports-complex.glb --quantize-position 16",
+    "qadam-kalan": "\"C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe\" -b --factory-startup --python-exit-code 1 -P tools/build_qadam_kalan.py && node -e \"const {execSync}=require('child_process'); for(const n of ['qadam-gah','kalan-kot']){ execSync('gltf-transform weld public/models/'+n+'.glb public/models/'+n+'.glb',{stdio:'inherit'}); execSync('gltf-transform quantize public/models/'+n+'.glb public/models/'+n+'.glb --quantize-position 16',{stdio:'inherit'}); }\"",
+    "bridge-lakes-uni": "\"C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe\" -b --factory-startup --python-exit-code 1 -P tools/build_bridge_lakes_uni.py && node -e \"const {execSync}=require('child_process'); for(const n of ['doolah-bridge','keenjhar-resort','noori-mazhaar','uni-college']){ execSync('gltf-transform weld public/models/'+n+'.glb public/models/'+n+'.glb',{stdio:'inherit'}); execSync('gltf-transform quantize public/models/'+n+'.glb public/models/'+n+'.glb --quantize-position 16',{stdio:'inherit'}); }\"",
+    "kit": "/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P tools/build_kit.py",
+    "taxi": "/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P tools/build_taxi.py && gltf-transform weld public/models/taxi.glb public/models/taxi.glb && gltf-transform quantize public/models/taxi.glb public/models/taxi.glb",
+    "cars": "/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P tools/build_cars.py && gltf-transform weld public/models/cars.glb public/models/cars.glb && gltf-transform quantize public/models/cars.glb public/models/cars.glb",
+    "jet": "/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P tools/build_jet.py && gltf-transform weld public/models/jet.glb public/models/jet.glb && gltf-transform quantize public/models/jet.glb public/models/jet.glb --quantize-position 16",
+    "crowd": "node tools/build_crowd.mjs",
+    "sounds": "uv run tools/build_sounds.py"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@types/three": "^0.188.0",
+    "@vitejs/devtools": "^0.9.2",
+    "@vitejs/devtools-rolldown": "^0.9.2",
+    "@vitejs/devtools-vite": "^0.9.2",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "three": "^0.188.0"
+  }
+}

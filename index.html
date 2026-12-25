@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+    <title>Open Thatta: explore Thatta, Sindh in your browser</title>
+    <meta name="description" content="Walk, drive, take a taxi, paraglide or fly around Thatta, Sindh — from Shah Jahan Mosque and Makli Necropolis to Keenjhar Lake and the Thatta–Sujawal Bridge." />
+    <meta property="og:site_name" content="Open Thatta" />
+    <meta property="og:title" content="Explore Thatta, Sindh in your browser" />
+    <meta property="og:description" content="Walk, drive, take a taxi, paraglide or fly around Thatta, Sindh — from Shah Jahan Mosque and Makli Necropolis to Keenjhar Lake and the Thatta–Sujawal Bridge." />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="where">
+      <div class="signpost">
+        <article class="sign">
+          <i class="bolt tl" aria-hidden="true"></i>
+          <i class="bolt tr" aria-hidden="true"></i>
+          <i class="bolt bl" aria-hidden="true"></i>
+          <i class="bolt br" aria-hidden="true"></i>
+          <div class="sign-body">
+            <div class="sign-place">
+              <svg class="icon pin" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s6.5-5.2 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.8 12 21 12 21Z" />
+                <circle cx="12" cy="10.6" r="2.3" />
+              </svg>
+              <strong id="place"></strong>
+            </div>
+            <div id="altitude" class="sign-meta"></div>
+            <div id="sky" class="sign-meta"></div>
+          </div>
+        </article>
+      </div>
+      <section id="trip" aria-label="Your trip" hidden>
+        <svg class="trip-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M5.5 10.5 12 4l6.5 6.5"/></svg>
+        <div><strong role="status"></strong><p></p></div>
+        <div class="trip-choices"></div>
+      </section>
+    </div>
+    <div id="hud-right">
+      <div class="hud-sheet" data-sheet="fly">
+        <nav id="destinations" aria-label="Fly to">
+          <button type="button" class="hud-fab" aria-expanded="false" aria-controls="destinations" aria-label="Fly to">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21s6.5-5.2 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.8 12 21 12 21Z" />
+              <circle cx="12" cy="10.6" r="2.3" />
+            </svg>
+          </button>
+          <div class="hud-panel-body" inert>
+            <div class="hud-panel-head">
+              <p class="dest-title">Fly to</p>
+              <button type="button" class="hud-fold" aria-label="Hide fly to">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+      <div class="hud-sheet" data-sheet="around">
+        <nav id="modes" aria-label="Get around by">
+          <button type="button" class="hud-fab" aria-expanded="false" aria-controls="modes" aria-label="Get around">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="6" height="6" rx="1.2"/><path d="M9 12H5M15 12h4M12 9V5M12 15v4"/><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+          </button>
+          <div class="hud-panel-body" inert>
+            <div class="hud-panel-head">
+              <p class="dest-title">Get around</p>
+              <button type="button" class="hud-fold" aria-label="Hide get around">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+    <button type="button" id="minimap" aria-label="Map of the streets around you. Open it to choose somewhere to go." hidden><canvas aria-hidden="true"></canvas></button>
+    <button id="action"></button>
+    <p id="help"></p>
+    <p id="credits">
+      Built on <a href="https://github.com/sheheryar-pirzada/open-islamabad" target="_blank" rel="noopener">Open Islamabad</a> (MIT) &middot;
+      &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>,
+      Microsoft building footprints (ODbL) &middot; Terrain: Copernicus DEM &copy; DLR e.V. 2010&ndash;2014 and
+      &copy; Airbus Defence and Space GmbH 2014&ndash;2018, provided under COPERNICUS by the European Union and ESA; all rights reserved &middot;
+      Weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)
+    </p>
+    <p id="status" role="status">Loading the city&hellip;</p>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
